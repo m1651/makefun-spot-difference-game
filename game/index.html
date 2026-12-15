@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Twin Postcards — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div id="brand">
+      <div id="logo" aria-hidden="true"><span class="logo-card a"></span><span class="logo-card b"></span></div>
+      <div>
+        <h1>The Twin Postcards</h1>
+        <p id="tagline">Two pictures, almost twins. Find every difference.</p>
+      </div>
+    </div>
+    <nav id="scene-tabs" aria-label="Scenes">
+      <button class="scene-tab" data-scene="harbor" id="tab-harbor">1 · Harbor</button>
+      <button class="scene-tab" data-scene="market" id="tab-market">2 · Lantern Market</button>
+      <button class="scene-tab" data-scene="garden" id="tab-garden">3 · Glasshouse Garden</button>
+    </nav>
+    <div id="difficulty" role="group" aria-label="Difficulty">
+      <button class="diff-btn" data-diff="cozy" id="diff-cozy">Cozy · 7</button>
+      <button class="diff-btn" data-diff="classic" id="diff-classic">Classic · 10</button>
+      <button class="diff-btn" data-diff="expert" id="diff-expert">Expert · 10</button>
+    </div>
+  </header>
+
+  <section id="hud" aria-live="polite">
+    <div class="hud-card" id="hud-remaining">
+      <span class="hud-label">Differences left</span>
+      <span id="remaining-count">10</span>
+      <span id="found-count">0 found</span>
+    </div>
+    <div class="hud-card" id="hud-progress">
+      <span class="hud-label" id="scene-name">Pebblewick Harbor</span>
+      <div id="progress-dots"></div>
+      <span id="streak-label">Click either picture to mark a difference</span>
+    </div>
+    <div class="hud-card" id="hud-timer">
+      <span class="hud-label">Time</span>
+      <span id="timer-text">4:00</span>
+      <div id="timer-track"><div id="timer-bar"></div></div>
+    </div>
+    <div class="hud-card" id="hud-score">
+      <span class="hud-label">Score</span>
+      <span id="score-text">0</span>
+      <span id="mistakes-text">Mistakes 0</span>
+    </div>
+    <div id="hud-actions">
+      <button id="hint-btn" title="Hint (H)">Hint <span id="hints-left">×3</span></button>
+      <button id="pause-btn" title="Pause (P)">Pause</button>
+      <button id="restart-btn" title="Restart (R)">Restart</button>
+      <button id="sound-btn" title="Sound (M)">Sound on</button>
+    </div>
+  </section>
+
+  <section id="stage">
+    <figure class="panel-wrap" id="wrap-left">
+      <canvas id="panel-left" width="572" height="429" tabindex="0" aria-label="Left picture. Click a difference, or use arrow keys and Enter."></canvas>
+      <figcaption>Postcard A</figcaption>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel-wrap" id="wrap-right">
+      <canvas id="panel-right" width="572" height="429" tabindex="0" aria-label="Right picture. Click a difference, or use arrow keys and Enter."></canvas>
+      <figcaption>Postcard B</figcaption>
+    </figure>
+    <div id="toast" role="status"></div>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <div id="overlay-stars" aria-hidden="true"></div>
+        <h2 id="overlay-title">Every difference found!</h2>
+        <p id="overlay-text"></p>
+        <div id="overlay-stats"></div>
+        <div id="overlay-buttons">
+          <button id="overlay-next">Next postcard</button>
+          <button id="overlay-replay">Play again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="help">
+    <span><b>Mouse</b> click either picture</span>
+    <span><b>Arrows + Enter</b> keyboard hunt</span>
+    <span><b>H</b> hint</span>
+    <span><b>P</b> pause</span>
+    <span><b>R</b> restart</span>
+    <span><b>1–3</b> change scene</span>
+    <span>Wrong clicks cost time on Classic and Expert.</span>
+  </footer>
+</main>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
